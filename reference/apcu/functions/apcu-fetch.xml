@@ -28,7 +28,8 @@
       The <parameter>key</parameter> used to store the value (with
       <function>apcu_store</function>). If an array of keys is passed then
       each key is fetched, and the entries which are found in the cache are
-      returned as an array.
+      returned as an array. Array elements that are not strings are skipped
+      and an <constant>E_WARNING</constant> is raised.
      </simpara>
     </listitem>
    </varlistentry>
@@ -47,8 +48,8 @@
  <refsect1 role="returnvalues">
   &reftitle.returnvalues;
   <simpara>
-   If <parameter>key</parameter> is a string, returns the stored value on
-   success, or &false; on failure.
+   If <parameter>key</parameter> is a string, returns the stored value, or
+   &false; if the key does not exist in the cache or has expired.
   </simpara>
   <simpara>
    If <parameter>key</parameter> is an array, returns an associative array
