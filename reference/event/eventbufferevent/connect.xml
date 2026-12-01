@@ -78,7 +78,7 @@ unix:path
  * 1. Connect to 127.0.0.1 at port 80
  * by means of EventBufferEvent::connect().
  *
- * 2. Request /index.cphp via HTTP/1.0
+ * 2. Request /index.cphp via HTTP/1.1
  * using the output buffer.
  *
  * 3. Asynchronously read the response and print it to stdout.
@@ -125,7 +125,8 @@ echo "step 3\n";
 /* Send request */
 $output = $bev->getOutput();
 if (!$output->add(
-    "GET /index.cphp HTTP/1.0\r\n".
+    "GET /index.cphp HTTP/1.1\r\n".
+    "Host: 127.0.0.1\r\n".
     "Connection: Close\r\n\r\n"
 )) {
     exit("Failed adding request to output buffer\n");
