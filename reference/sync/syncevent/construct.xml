@@ -41,14 +41,14 @@
     <term><parameter>manual</parameter></term>
     <listitem>
      <simpara>
-      Specifies whether or not the event object must be reset manually.
+      By default (&false;), the event resets automatically after one
+      successful call to <methodname>SyncEvent::wait</methodname>.
      </simpara>
-     <note>
-      <simpara>
-       Manual reset event objects allow all waiting processes through until the
-       object is reset.
-      </simpara>
-     </note>
+     <simpara>
+      If &true;, the event remains signaled after
+      <methodname>SyncEvent::fire</methodname>. All waiting processes can
+      proceed until <methodname>SyncEvent::reset</methodname> is called.
+     </simpara>
     </listitem>
    </varlistentry>
    <varlistentry>
@@ -95,6 +95,26 @@ $event->fire();
 // In a cron job:
 $event = new SyncEvent("GetAppReport");
 $event->wait();
+?>
+]]>
+   </programlisting>
+  </example>
+  <example>
+   <title>Comparing automatic and manual reset events</title>
+   <programlisting role="php">
+<![CDATA[
+<?php
+$auto = new SyncEvent();
+$auto->fire();
+var_dump($auto->wait(0)); // true
+var_dump($auto->wait(0)); // false
+
+$manual = new SyncEvent(null, true);
+$manual->fire();
+var_dump($manual->wait(0)); // true
+var_dump($manual->wait(0)); // true
+$manual->reset();
+var_dump($manual->wait(0)); // false
 ?>
 ]]>
    </programlisting>
