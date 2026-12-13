@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
-<section xml:id="xmlrpc.installation" xmlns="http://docbook.org/ns/docbook">
+<section xml:id="xmlrpc.installation" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
  &reftitle.install;
  <simpara>
-  XML-RPC support in PHP is not enabled by default. You will need to
-  use the <option role="configure">--with-xmlrpc[=DIR]</option> configuration
-  option when compiling PHP to enable XML-RPC support.
+  &pecl.moved-ver;8.0.0.
+  The <link xlink:href="&url.pecl.package;xmlrpc">XML-RPC extension</link>
+  must be installed separately and is no longer maintained.
+ </simpara>
+ <simpara>
+  Prior to PHP 8.0.0, XML-RPC support could be enabled by configuring PHP
+  with <option role="configure">--with-xmlrpc[=DIR]</option>.
  </simpara>
 </section>
 
