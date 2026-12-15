@@ -38,8 +38,9 @@
     <term><parameter>format</parameter></term>
     <listitem>
      <simpara>
-      The desired format, as configured with one or more of the
+      The desired output format, as configured with one or more of the
       <link linkend="apcu.constants">APC_ITER_*</link> constants.
+      Reducing the returned data can improve performance.
      </simpara>
     </listitem>
    </varlistentry>
@@ -75,6 +76,17 @@ foreach (new APCUIterator('/^counter\./') as $counter) {
     echo "$counter[key]: $counter[value]\n";
     apc_dec($counter['key'], $counter['value']);
 }
+?>
+]]>
+   </programlisting>
+  </example>
+  <example>
+   <title>A <function>APCUIterator::__construct</function> example to fetch keys for deletion</title>
+   <programlisting role="php">
+<![CDATA[
+<?php
+$iterator = new APCUIterator('/^counter\./', APC_ITER_KEY);
+apcu_delete($iterator);
 ?>
 ]]>
    </programlisting>
