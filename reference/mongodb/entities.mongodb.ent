@@ -689,86 +689,84 @@ local: {
             <literal>encryptedFields</literal> of the target collection. Length
             options are 32-bit integers.
            </simpara>
-           <para>
-            <table>
-             <title>String index options</title>
-             <tgroup cols="3">
-              <thead>
-               <row>
-                <entry>Option</entry>
-                <entry>Type</entry>
-                <entry>Description</entry>
-               </row>
-              </thead>
-              <tbody>
-               <row>
-                <entry>caseSensitive</entry>
-                <entry><type>bool</type></entry>
-                <entry>
-                 Whether queries are case sensitive. If &false;, letter case is
-                 ignored, so a query for <literal>"hello"</literal> also
-                 matches <literal>"Hello"</literal>.
-                </entry>
-               </row>
-               <row>
-                <entry>diacriticSensitive</entry>
-                <entry><type>bool</type></entry>
-                <entry>
-                 Whether queries are diacritic sensitive. If &false;, diacritical
-                 marks are ignored, so a query for <literal>"resume"</literal>
-                 also matches <literal>"résumé"</literal>.
-                </entry>
-               </row>
-               <row>
-                <entry>prefix</entry>
-                <entry><type>array</type></entry>
-                <entry>
-                 <simpara>
-                  Options for "prefix" queries. Requires
-                  <literal>algorithm</literal> to be
-                  <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
-                 </simpara>
-                 <simplelist>
-                  <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
-                  <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
-                 </simplelist>
-                </entry>
-               </row>
-               <row>
-                <entry>suffix</entry>
-                <entry><type>array</type></entry>
-                <entry>
-                 <simpara>
-                  Options for "suffix" queries. Requires
-                  <literal>algorithm</literal> to be
-                  <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
-                 </simpara>
-                 <simplelist>
-                  <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
-                  <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
-                 </simplelist>
-                </entry>
-               </row>
-               <row>
-                <entry>substring</entry>
-                <entry><type>array</type></entry>
-                <entry>
-                 <simpara>
-                  Options for "substring" queries. Requires
-                  <literal>algorithm</literal> to be
-                  <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
-                 </simpara>
-                 <simplelist>
-                  <member><literal>strMaxLength</literal> (<type>int</type>)</member>
-                  <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
-                  <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
-                 </simplelist>
-                </entry>
-               </row>
-              </tbody>
-             </tgroup>
-            </table>
-           </para>
+           <table>
+            <title>String index options</title>
+            <tgroup cols="3">
+             <thead>
+              <row>
+               <entry>Option</entry>
+               <entry>Type</entry>
+               <entry>Description</entry>
+              </row>
+             </thead>
+             <tbody>
+              <row>
+               <entry>caseSensitive</entry>
+               <entry><type>bool</type></entry>
+               <entry>
+                Whether queries are case sensitive. If &false;, letter case is
+                ignored, so a query for <literal>"hello"</literal> also
+                matches <literal>"Hello"</literal>.
+               </entry>
+              </row>
+              <row>
+               <entry>diacriticSensitive</entry>
+               <entry><type>bool</type></entry>
+               <entry>
+                Whether queries are diacritic sensitive. If &false;, diacritical
+                marks are ignored, so a query for <literal>"resume"</literal>
+                also matches <literal>"résumé"</literal>.
+               </entry>
+              </row>
+              <row>
+               <entry>prefix</entry>
+               <entry><type>array</type></entry>
+               <entry>
+                <simpara>
+                 Options for "prefix" queries. Requires
+                 <literal>algorithm</literal> to be
+                 <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
+                </simpara>
+                <simplelist>
+                 <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
+                 <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
+                </simplelist>
+               </entry>
+              </row>
+              <row>
+               <entry>suffix</entry>
+               <entry><type>array</type></entry>
+               <entry>
+                <simpara>
+                 Options for "suffix" queries. Requires
+                 <literal>algorithm</literal> to be
+                 <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
+                </simpara>
+                <simplelist>
+                 <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
+                 <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
+                </simplelist>
+               </entry>
+              </row>
+              <row>
+               <entry>substring</entry>
+               <entry><type>array</type></entry>
+               <entry>
+                <simpara>
+                 Options for "substring" queries. Requires
+                 <literal>algorithm</literal> to be
+                 <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_STRING</constant>.
+                </simpara>
+                <simplelist>
+                 <member><literal>strMaxLength</literal> (<type>int</type>)</member>
+                 <member><literal>strMinQueryLength</literal> (<type>int</type>)</member>
+                 <member><literal>strMaxQueryLength</literal> (<type>int</type>)</member>
+                </simplelist>
+               </entry>
+              </row>
+             </tbody>
+            </tgroup>
+           </table>
           </entry>
          </row>
         </tbody>
