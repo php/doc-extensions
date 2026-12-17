@@ -284,15 +284,6 @@
        </entry>
       </row>
       <row>
-       <entry>PECL mongodb 1.7.0</entry>
-       <entry>
-        <simpara>
-         Added <constant>MongoDB\Driver\ClientEncryption::AEAD_AES_256_CBC_HMAC_SHA_512_DETERMINISTIC</constant>
-         and <constant>MongoDB\Driver\ClientEncryption::AEAD_AES_256_CBC_HMAC_SHA_512_RANDOM</constant>.
-        </simpara>
-       </entry>
-      </row>
-      <row>
        <entry>PECL mongodb 1.14.0</entry>
        <entry>
         Added <constant>MongoDB\Driver\ClientEncryption::ALGORITHM_INDEXED</constant>,
