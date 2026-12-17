@@ -931,8 +931,10 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
       <entry>
        <simpara>
         The <literal>"compressors"</literal> URI option now also accepts an
-        <type>array</type> of strings. Added the
-        <literal>"srvAllowedHostsSuffix"</literal> URI option.
+        <type>array</type> of strings.
+       </simpara>
+       <simpara>
+        Added the <literal>"srvAllowedHostsSuffix"</literal> URI option.
        </simpara>
       </entry>
      </row>
