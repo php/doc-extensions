@@ -167,14 +167,16 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
          </row>
          <row>
           <entry>compressors</entry>
-          <entry><type>string</type></entry>
+          <entry><type class="union"><type>string</type><type>array</type></type></entry>
           <entry>
            <simpara>
             A prioritized, comma-delimited list of compressors that the client
-            wants to use. Messages are only compressed if the client and server
-            share any compressors in common, and the compressor used in each
-            direction will depend on the individual configuration of the server
-            or driver. See the
+            wants to use. The option may also be specified as an
+            <type>array</type> of strings, which is equivalent to the
+            comma-delimited form. Messages are only compressed if the client and
+            server share any compressors in common, and the compressor used in
+            each direction will depend on the individual configuration of the
+            server or driver. See the
             <link xlink:href="&url.mongodb.specs;/blob/master/source/compression/OP_COMPRESSED.rst#compressors">Driver Compression Specification</link>
             for more information.
            </simpara>
@@ -459,6 +461,24 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
            <simpara>
             The service name to use for SRV lookup in initial DNS seedlist
             discovery and SRV polling. Defaults to <literal>"mongodb"</literal>.
+           </simpara>
+          </entry>
+         </row>
+         <row>
+          <entry>srvAllowedHostsSuffix</entry>
+          <entry><type>string</type></entry>
+          <entry>
+           <simpara>
+            The suffix used to validate hostnames returned by SRV lookups when
+            using a <literal>mongodb+srv</literal> connection string. By
+            default, each hostname returned by the SRV record must end with the
+            domain of the SRV hostname itself. This option overrides that
+            suffix. The value must contain at least two dot-separated labels,
+            unless it is a single special-use label (e.g.
+            <literal>localhost</literal>). Specifying a public suffix (e.g.
+            <literal>com</literal>) may allow the driver to connect to hosts
+            operated by unrelated parties. This option is only valid with a
+            <literal>mongodb+srv</literal> connection string.
            </simpara>
           </entry>
          </row>
@@ -906,6 +926,38 @@ mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][
      </row>
     </thead>
     <tbody>
+     <row>
+      <entry>PECL mongodb 2.6.0</entry>
+      <entry>
+       <simpara>
+        The <literal>"compressors"</literal> URI option now also accepts an
+        <type>array</type> of strings.
+       </simpara>
+       <simpara>
+        Added the <literal>"srvAllowedHostsSuffix"</literal> URI option.
+       </simpara>
+      </entry>
+     </row>
+     <row>
+      <entry>PECL mongodb 2.5.0</entry>
+      <entry>
+       <simpara>
+        If a <literal>SystemOverloadedError</literal> response includes a
+        positive <literal>baseBackoffMS</literal> value, the driver uses this
+        server-supplied base backoff in place of its default base backoff when
+        calculating the delay before a retry.
+       </simpara>
+      </entry>
+     </row>
+     <row>
+      <entry>PECL mongodb 2.3.0</entry>
+      <entry>
+       <simpara>
+        Added the <literal>"maxAdaptiveRetries"</literal> and
+        <literal>"enableOverloadRetargeting"</literal> URI options.
+       </simpara>
+      </entry>
+     </row>
      <row>
       <entry>PECL mongodb 2.0.0</entry>
       <entry>
