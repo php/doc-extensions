@@ -7,8 +7,9 @@
  <section xml:id="mongodb.requirements">
   &reftitle.required;
   <simpara>
-   As of version 1.21.0, the extension requires PHP 8.1 or higher. Previous
-   versions of the extension allow compatibility with older PHP versions.
+   As of version 1.21.0, the extension requires PHP 8.1 or higher. As of
+   version 2.6.0, the extension requires PHP 8.2 or higher. Previous versions
+   of the extension allow compatibility with older PHP versions.
   </simpara>
   <simpara>
    The extension requires
