@@ -45,7 +45,8 @@
     <term><parameter>context</parameter></term>
     <listitem>
      <simpara>
-      A reference to arbitrary application context data that can be modified by the worker function
+      Application data passed by value as the second argument to the callback.
+      To share state between jobs, pass an object and update its properties.
      </simpara>
     </listitem>
    </varlistentry>
@@ -81,19 +82,19 @@ $worker= new GearmanWorker();
 # add the default server (localhost)
 $worker->addServer();
 
-# define a variable to hold application data
-$count= 0;
+# keep a count of the jobs handled by this worker
+$context = (object) ['count' => 0];
 
 # add the "reverse" function
-$worker->addFunction("reverse", "reverse_cb", $count);
+$worker->addFunction("reverse", "reverse_cb", $context);
 
 # start the worker
 while ($worker->work());
 
-function reverse_cb($job, &$count)
+function reverse_cb($job, $context)
 {
-  $count++;
-  return "$count: " . strrev($job->workload());
+  $context->count++;
+  return "$context->count: " . strrev($job->workload());
 }
 
 ?>
