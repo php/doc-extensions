@@ -31,16 +31,32 @@
   </note>
   <note>
    <simpara>
+    The order of the arguments matters. Every <parameter>trans_args</parameter>
+    value applies to the <parameter>link_identifier</parameter> arguments that
+    follow it, so <parameter>trans_args</parameter> must be passed before the
+    <parameter>link_identifier</parameter> it is meant for. A
+    <parameter>link_identifier</parameter> that is not preceded by any
+    <parameter>trans_args</parameter> gets a transaction with the default
+    settings, and a <parameter>trans_args</parameter> value that is passed
+    after the last <parameter>link_identifier</parameter> is silently ignored.
+    For example, <literal>ibase_trans($link, IBASE_READ)</literal> starts a
+    default (read-write) transaction, while
+    <literal>ibase_trans(IBASE_READ, $link)</literal> starts a read-only one.
+   </simpara>
+  </note>
+  <note>
+   <simpara>
     This function will accept multiple <parameter>trans_args</parameter>
-    and <parameter>link_identifier</parameter> arguments. This allows transactions
-    over multiple database connections, which are committed using a 2-phase commit
-    algorithm. This means you can rely on the updates to either succeed in every
-    database, or fail in every database. It does NOT mean you can use tables from
-    different databases in the same query!
+    and <parameter>link_identifier</parameter> arguments, in the form
+    <literal>ibase_trans($args1, $link1, $args2, $link2)</literal>. This allows
+    transactions over multiple database connections, which are committed using
+    a 2-phase commit algorithm. This means you can rely on the updates to either
+    succeed in every database, or fail in every database. It does NOT mean you
+    can use tables from different databases in the same query!
    </simpara>
    <simpara>
     If you use transactions over multiple databases, you will have to specify both
-    the <parameter>link_id</parameter> and <parameter>transaction_id</parameter>
+    the link identifier and the transaction handle
     in calls to <function>ibase_query</function> and <function>ibase_prepare</function>.
    </simpara>
   </note>
@@ -53,7 +69,8 @@
     <term><parameter>trans_args</parameter></term>
     <listitem>
      <simpara>
-      <parameter>trans_args</parameter> can be a combination of
+      <parameter>trans_args</parameter> can be
+      <constant>IBASE_DEFAULT</constant> or a combination of
       <constant>IBASE_READ</constant>,
       <constant>IBASE_WRITE</constant>,
       <constant>IBASE_COMMITTED</constant>,
@@ -61,8 +78,17 @@
       <constant>IBASE_CONCURRENCY</constant>,
       <constant>IBASE_REC_VERSION</constant>,
       <constant>IBASE_REC_NO_VERSION</constant>,
-      <constant>IBASE_WAIT</constant> and
-      <constant>IBASE_NOWAIT</constant>.
+      <constant>IBASE_WAIT</constant>,
+      <constant>IBASE_NOWAIT</constant> and
+      <constant>IBASE_LOCK_TIMEOUT</constant>.
+      It must be passed before the <parameter>link_identifier</parameter>
+      it applies to.
+     </simpara>
+     <simpara>
+      <constant>IBASE_LOCK_TIMEOUT</constant> is available as of version 5.0.2
+      of the extension. It has to be combined with
+      <constant>IBASE_WAIT</constant>, and the next argument must be the
+      timeout in seconds as an <type>int</type> between 1 and 32767.
      </simpara>
     </listitem>
    </varlistentry>
@@ -71,7 +97,7 @@
     <listitem>
      <simpara>
       An InterBase link identifier. If omitted, the last opened link is
-      assumed.
+      assumed, and the given <parameter>trans_args</parameter> apply to it.
      </simpara>
     </listitem>
    </varlistentry>
@@ -83,6 +109,44 @@
   <simpara>
    Returns a transaction handle, or &false; on error.
   </simpara>
+ </refsect1>
+
+ <refsect1 role="examples">
+  &reftitle.examples;
+  <example>
+   <title>Starting transactions with <function>ibase_trans</function></title>
+   <programlisting role="php">
+<![CDATA[
+<?php
+
+$dbh = ibase_connect('localhost:/path/to/your.fdb', $username, $password);
+
+// Read-only transaction: the transaction arguments come before the link
+$tr = ibase_trans(IBASE_READ | IBASE_COMMITTED | IBASE_REC_VERSION, $dbh);
+$sth = ibase_query($tr, 'SELECT * FROM tblname');
+ibase_commit($tr);
+
+// Wrong order: IBASE_READ is ignored and the transaction is read-write
+$tr = ibase_trans($dbh, IBASE_READ);
+ibase_rollback($tr);
+
+// Wait for at most 5 seconds when a lock conflict occurs
+$tr = ibase_trans(IBASE_WRITE | IBASE_WAIT | IBASE_LOCK_TIMEOUT, 5, $dbh);
+ibase_rollback($tr);
+
+?>
+]]>
+   </programlisting>
+  </example>
+ </refsect1>
+
+ <refsect1 role="seealso">
+  &reftitle.seealso;
+  <simplelist>
+   <member><function>ibase_commit</function></member>
+   <member><function>ibase_rollback</function></member>
+   <member><function>ibase_query</function></member>
+  </simplelist>
  </refsect1>
 
 </refentry>
