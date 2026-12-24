@@ -10,9 +10,27 @@
   &reftitle.description;
   <methodsynopsis>
    <type>resource</type><methodname>ibase_query</methodname>
-   <methodparam choice="opt"><type>resource</type><parameter>link_identifier</parameter></methodparam>
    <methodparam><type>string</type><parameter>query</parameter></methodparam>
-   <methodparam choice="opt"><type>int</type><parameter>bind_args</parameter></methodparam>
+   <methodparam rep="repeat"><type>mixed</type><parameter>bind_args</parameter></methodparam>
+  </methodsynopsis>
+  <methodsynopsis>
+   <type>resource</type><methodname>ibase_query</methodname>
+   <methodparam><type>resource</type><parameter>link_identifier</parameter></methodparam>
+   <methodparam><type>string</type><parameter>query</parameter></methodparam>
+   <methodparam rep="repeat"><type>mixed</type><parameter>bind_args</parameter></methodparam>
+  </methodsynopsis>
+  <methodsynopsis>
+   <type>resource</type><methodname>ibase_query</methodname>
+   <methodparam><type>resource</type><parameter>trans_identifier</parameter></methodparam>
+   <methodparam><type>string</type><parameter>query</parameter></methodparam>
+   <methodparam rep="repeat"><type>mixed</type><parameter>bind_args</parameter></methodparam>
+  </methodsynopsis>
+  <methodsynopsis>
+   <type>resource</type><methodname>ibase_query</methodname>
+   <methodparam><type>resource</type><parameter>link_identifier</parameter></methodparam>
+   <methodparam><type>resource</type><parameter>trans_identifier</parameter></methodparam>
+   <methodparam><type>string</type><parameter>query</parameter></methodparam>
+   <methodparam rep="repeat"><type>mixed</type><parameter>bind_args</parameter></methodparam>
   </methodsynopsis>
   <simpara>
    Performs a query on an InterBase database.
@@ -32,6 +50,22 @@
     </listitem>
    </varlistentry>
    <varlistentry>
+    <term><parameter>trans_identifier</parameter></term>
+    <listitem>
+     <simpara>
+      A transaction handle returned from <function>ibase_trans</function>.
+      If omitted, the default transaction of the connection is assumed.
+     </simpara>
+     <simpara>
+      A transaction handle can be passed without a
+      <parameter>link_identifier</parameter> when the transaction was started
+      on one connection only. For a transaction that spans multiple
+      connections, <parameter>link_identifier</parameter> must be passed as
+      well, to tell which database the query is for.
+     </simpara>
+    </listitem>
+   </varlistentry>
+   <varlistentry>
     <term><parameter>query</parameter></term>
     <listitem>
      <simpara>
@@ -43,6 +77,8 @@
     <term><parameter>bind_args</parameter></term>
     <listitem>
      <simpara>
+      The values for the parameter placeholders (<literal>?</literal>) in
+      <parameter>query</parameter>, one argument for each placeholder.
      </simpara>
     </listitem>
    </varlistentry>
