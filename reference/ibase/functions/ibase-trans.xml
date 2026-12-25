@@ -85,7 +85,7 @@
       it applies to.
      </simpara>
      <simpara>
-      <constant>IBASE_LOCK_TIMEOUT</constant> is available as of version 5.0.2
+      <constant>IBASE_LOCK_TIMEOUT</constant> is available as of version 6.1.1
       of the extension. It has to be combined with
       <constant>IBASE_WAIT</constant>, and the next argument must be the
       timeout in seconds as an <type>int</type> between 1 and 32767.

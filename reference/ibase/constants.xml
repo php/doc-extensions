@@ -73,7 +73,7 @@
        <entry>Used together with <constant>IBASE_WAIT</constant>: the
        transaction waits for at most the number of seconds given in the next
        argument of <function>ibase_trans</function> when a conflict occurs.
-       Available as of version 5.0.2 of the extension.</entry>
+       Available as of version 6.1.1 of the extension.</entry>
       </row>
      </tbody>
     </tgroup>
